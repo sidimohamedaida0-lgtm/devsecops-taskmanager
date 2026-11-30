@@ -1,0 +1,19 @@
+# Build Maven
+target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Systeme
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Secrets et configurations locales (ne jamais les pousser)
+.env
+*.env
+application-local.properties
