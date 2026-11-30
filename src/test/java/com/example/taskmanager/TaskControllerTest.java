@@ -1,5 +1,6 @@
 package com.example.taskmanager;
 
+import com.jayway.jsonpath.JsonPath;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -53,7 +54,8 @@ class TaskControllerTest {
                 .andExpect(jsonPath("$.status").value("TODO"))
                 .andReturn().getResponse().getContentAsString();
 
-        String id = body.replaceAll(".*\"id\":(\\d+).*", "$1");
+        Number taskId = JsonPath.read(body, "$.id");
+        String id = taskId.toString();
 
         mockMvc.perform(get("/api/tasks/" + id))
                 .andExpect(status().isOk())
