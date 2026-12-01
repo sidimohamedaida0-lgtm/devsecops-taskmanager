@@ -8,6 +8,8 @@ on:
 
 jobs:
   # 1) Detection des secrets (TP1 / TP2)
+    # 1) Detection des secrets (TP1 / TP2)
+
   gitleaks:
     name: Scan des secrets (Gitleaks)
     runs-on: ubuntu-latest
